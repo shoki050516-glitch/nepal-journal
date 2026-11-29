@@ -1,0 +1,47 @@
+name: Publish Nepal journal
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish.yml'
+      - 'journal-*.zip'
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Unpack the verified website
+        run: |
+          sha256sum --check <<'CHECKSUMS'
+          276bbfd48f9085d840130522bc801b3d9540b7a7a19ea8f8bf6c234ddbc4ff9e  journal-01.zip
+          6d06f7ee6e53d556cc142bc09799fcf7f154f86494410432d598cbd5265c578f  journal-02.zip
+          6e0b3a24e8b8c665c1755d49780420d5246b7be14c59957b3388553fa0a10dfa  journal-03.zip
+          98db7a85adabf68974198a158136e8e83d78e9f6e4c95d4d708dc26186ef69db  journal-04.zip
+          4079a457a5312fdc14158cd4b3acbc25a8a3d6ad9aa9a7c4e4067011732d516b  journal-05.zip
+          CHECKSUMS
+          mkdir site
+          for archive in journal-*.zip; do unzip -oq "$archive" -d site; done
+          test -s site/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - id: release
+        uses: actions/deploy-pages@v4
