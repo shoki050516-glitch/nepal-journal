@@ -35,6 +35,7 @@ jobs:
           d50327419efc5560c1ed9d1e5b3eac19da1095b7cb58d9bdeaf157eabfa2b860  journal-12.zip
           39e0fa876dad2c09093711e9ba1c5d7c38c3b13701e969db0d1ae1d5c65a318f  journal-13.zip
           8e61492979d654ebe76f0eb4e1ac4fa12b6dfea1c660e1b6dc48c36b0e212a47  journal-14.zip
+          9a2784770f9bb0d8ed6791bc3e110cbfcab1932f234cfb620fb486b1421d51d9  journal-15.zip
           CHECKSUMS
           mkdir site
           for archive in journal-*.zip; do unzip -oq "$archive" -d site; done
